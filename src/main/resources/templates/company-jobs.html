@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Startup Jobs</title>
+    <link rel="stylesheet" th:href="@{/css/company-jobs.css}" />
+</head>
+<body>
+<main class="page">
+    <header class="page-header">
+        <h1>Jobs</h1>
+        <p class="subtitle">Browse open roles by company</p>
+
+    </header>
+
+    <section class="company-list">
+        <!-- Skip companies with no jobs -->
+        <article class="company-card"
+                 th:each="company : ${companies}"
+                 th:if="${company.jobs != null and !#lists.isEmpty(company.jobs)}">
+            <!-- Entire company card is clickable -->
+            <a class="company-link" th:href="@{/companies/{id}(id=${company.id})}">
+                <div class="company-top">
+                    <img class="logo" th:src="${company.logoUrl}" alt="" />
+                    <div class="company-meta">
+                        <h2 class="company-title" th:text="${company.title}">Company</h2>
+                        <p class="oneline" th:text="${company.onLine}">One-liner</p>
+                        <div class="badges">
+                            <span class="badge" th:text="${company.companySize}">11–50</span>
+                            <span class="badge" th:text="${company.location}">London</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Nested jobs -->
+            <div class="job-list">
+                <article class="job-row" th:each="job : ${company.jobs}">
+                    <!-- Whole row opens job details -->
+                    <a class="job-link" th:href="@{/jobs/{id}(id=${job.id})}">
+                        <div class="job-main">
+                            <h3 class="job-title" th:text="${job.title}">Frontend Engineer</h3>
+                            <div class="job-meta">
+                                <span class="chip" th:text="${job.workType}">In office</span>
+                                <span class="chip" th:text="${job.location}">London</span>
+                            </div>
+
+                            <!-- Inline skills -->
+                            <ul class="skills">
+                                <li class="skill" th:each="skill : ${job.skills}"
+                                    th:text="${skill}">React</li>
+                            </ul>
+
+                            <!-- Comp band -->
+                            <div class="comp">
+                  <span class="salary"
+                        th:text="|Rup${job.minSalary} – ${job.maxSalary}|">£50k – £100k</span>
+                                <span class="equity"
+                                      th:if="${job.minEquity != null and job.maxEquity != null}"
+                                      th:text="|• ${job.minEquity}% – ${job.maxEquity}% equity|">• 0.1% – 0.5%</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Apply button can go off-site -->
+                    <div class="job-cta">
+                        <a class="btn-apply"
+                           th:href="${job.applyUrl}"
+                           target="_blank" rel="noopener">Apply</a>
+                    </div>
+                </article>
+            </div>
+        </article>
+    </section>
+</main>
+</body>
+</html>

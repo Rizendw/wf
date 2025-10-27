@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Candidate Dashboard</title>
+    <link rel="stylesheet" href="/css/discover.css">
+</head>
+<body>
+<h2>Search for Jobs</h2>
+
+<form method="get" th:action="@{/dashboard}">
+    <input type="text" name="company" placeholder="Company name">
+    <input type="text" name="location" placeholder="Location">
+    <select name="postedWithinDays">
+        <option value="">Anytime</option>
+        <option value="1">Past 24 hours</option>
+        <option value="7">Past 7 days</option>
+        <option value="30">Past 30 days</option>
+    </select>
+    <select name="sort">
+        <option value="desc" selected>Newest first</option>
+        <option value="asc">Oldest first</option>
+    </select>
+    <button type="submit">Search</button>
+</form>
+
+<div class="job-cards">
+    <div th:each="job : ${jobs}" class="job-card">
+        <h3 th:text="${job.jobTitle}">Job Title</h3>
+        <p><strong th:text="${job.company.companyName}">Company Name</strong></p>
+        <p th:text="${job.location.cityName}">Location</p>
+        <p th:text="'₹' + ${job.minSalaryRange} + ' – ₹' + ${job.maxSalaryRange}">Salary</p>
+        <p th:text="'Equity: ' + ${job.minEquity} + '% – ' + ${job.maxEquity} + '%'">Equity</p>
+        <p th:text="'Posted: ' + ${#temporals.format(job.createdAt, 'dd MMM yyyy')}">Posted Date</p>
+
+        <a th:href="@{'/jobs/' + ${job.id}}" class="btn">Learn More</a>
+        <form th:action="@{'/api/jobs/' + ${job.id} + '/save'}" method="post" style="display:inline;">
+            <input type="hidden" name="seekerId" value="1"/> <!-- Replace with actual seeker ID -->
+            <button type="submit" class="btn">Save</button>
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

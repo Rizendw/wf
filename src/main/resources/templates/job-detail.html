@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title th:text="${job != null and job.jobTitle != null} ? ${job.jobTitle} : 'Job details'">Job details</title>
+    <link rel="stylesheet" th:href="@{/css/job-detail.css}" />
+</head>
+<body>
+<main class="wrap">
+    <article class="card">
+        <header class="header">
+            <img class="logo"
+                 th:src="${job != null and job.companyLogoUrl != null} ? ${job.companyLogoUrl} : @{/img/placeholder-logo.png}"
+                 alt="" />
+            <div class="heading">
+                <h1 class="title" th:text="${job != null and job.jobTitle != null} ? ${job.jobTitle} : 'Untitled role'">Job title</h1>
+                <p class="muted">
+                    <span th:text="${job != null and job.companyName != null} ? ${job.companyName} : '—'">Company</span>
+                    <span aria-hidden="true"> • </span>
+                    <span th:text="${job != null and job.location != null} ? ${job.location} : '—'">Location</span>
+                    <span class="badge"
+                          th:if="${job != null and job.companySize != null}"
+                          th:text="${job.companySize}">11–50</span>
+                </p>
+            </div>
+        </header>
+
+        <section class="section">
+            <h2 class="h2">Overview</h2>
+            <ul class="kv">
+                <li><label>Position type</label><span th:text="${job.jobPositionType != null} ? ${job.jobPositionType} : '—'">Full time</span></li>
+                <li><label>Primary role</label><span th:text="${job.primaryRole != null} ? ${job.primaryRole} : '—'">Frontend</span></li>
+                <li><label>Experience</label><span th:text="${job.workExperience != null} ? ${job.workExperience} + ' yrs' : '—'">3 yrs</span></li>
+                <li><label>Remote policy</label><span th:text="${job.remotePolicy != null} ? ${job.remotePolicy} : '—'">Hybrid</span></li>
+                <li><label>Any location</label><span th:text="${job.allowAnyLocation} ? 'Yes' : 'No'">Yes</span></li>
+                <li><label>Preferred location</label><span th:text="${job.preferredLocation != null} ? ${job.preferredLocation} : '—'">London</span></li>
+                <li><label>Remote culture</label><span th:text="${job.remoteCulture != null} ? ${job.remoteCulture} : '—'">Async</span></li>
+                <li><label>Time zone</label><span th:text="${job.timeZone != null} ? ${job.timeZone} : '—'">GMT</span></li>
+                <li>
+                    <label>Collab window</label>
+                    <span th:text="${job.startCollaborationTime != null and job.endCollaborationTime != null}
+                          ? |${job.startCollaborationTime} - ${job.endCollaborationTime}|
+                          : '—'">09:00 - 17:00</span>
+                </li>
+                <li><label>Relocation allowed</label><span th:text="${job.isRelocationAllowed} ? 'Yes' : 'No'">No</span></li>
+                <li><label>Relocation assistance</label><span th:text="${job.relocationAssistance} ? 'Yes' : 'No'">No</span></li>
+                <li><label>Visa sponsorship</label><span th:text="${job.offerVisaSponsorship} ? 'Yes' : 'No'">No</span></li>
+                <li><label>Recruiting contact</label><span th:text="${job.primaryRecruitingContact != null} ? ${job.primaryRecruitingContact} : '—'">email@company.com</span></li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2 class="h2">Compensation</h2>
+            <p class="comp">
+        <span th:text="${job.currency != null and job.minSalaryRange != null and job.maxSalaryRange != null}
+                        ? |${job.currency} ${#numbers.formatInteger(job.minSalaryRange,0,'COMMA')} - ${#numbers.formatInteger(job.maxSalaryRange,0,'COMMA')}|
+                        : '—'">£50,000 - £100,000</span>
+                <span th:if="${job.minEquity != null and job.maxEquity != null}"
+                      th:text="| • ${job.minEquity}% - ${job.maxEquity}% equity|"> • 0.1% - 0.5% equity</span>
+            </p>
+        </section>
+
+        <section class="section">
+            <h2 class="h2">Description</h2>
+            <p th:utext="${job.jobDescription != null} ? ${job.jobDescription} : 'No description provided.'"></p>
+        </section>
+
+        <section class="section">
+            <h2 class="h2">Skills</h2>
+            <ul class="skills">
+                <li class="skill" th:each="s : ${job.skills}" th:text="${s}">Skill</li>
+            </ul>
+        </section>
+
+        <footer class="footer" sec:authorize="isAuthenticated()">
+            <a th:if="${userId != null}"
+               class="btn-apply btn-wide"
+               th:href="@{/api/jobs/{id}/save(id=${job.id})}">
+                Save Job
+            </a>
+
+            <!-- If not applied -->
+            <a th:if="${!alreadyApplied and userId != null}"
+               class="btn-apply btn-wide"
+               th:href="@{/jobs/{id}/apply(id=${job.id})}">
+                Apply Now
+            </a>
+
+            <!-- If already applied -->
+            <a th:if="${alreadyApplied and userId != null}"
+               class="btn-apply btn-wide disabled"
+               style="pointer-events:none; opacity:0.6; cursor:not-allowed;"
+               href="#">
+                Applied
+            </a>
+
+
+        </footer>
+    </article>
+</main>
+</body>
+</html>

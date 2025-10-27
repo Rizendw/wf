@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onboarding | Wellfound Clone</title>
+    <link th:href="@{/css/onboarding.css}" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://pbs.twimg.com/profile_images/1592590479065075713/JKdDlBeu_400x400.jpg"/>
+</head>
+<body>
+    <div class="onboarding-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span class="brand-logo">W:</span>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-step" id="step1-nav">
+                    <span class="step-bullet"></span>
+                    <span class="step-label">Set up your account</span>
+                </div>
+                <div class="nav-step" id="step2-nav">
+                    <span class="step-bullet"></span>
+                    <span class="step-label">Invite your team</span>
+                </div>
+                <div class="nav-step" id="step3-nav">
+                    <span class="step-bullet"></span>
+                    <span class="step-label">Start recruiting</span>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main content -->
+        <main class="main-content">
+            <div class="content-wrapper">
+                <!-- Step 1: Find Company -->
+                <div id="step1" class="step-content active">
+                    <h1 class="heading">Let's find your Company</h1>
+                    <p class="subheading">
+                        Nearly 5 million startups already have a Wellfound profile. We'll look for yours, and if
+                        you use an applicant tracking system, we'll help find the jobs you've already posted.
+                    </p>
+                    <div class="search-box">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M10 2a8 8 0 105.293 14.707l4.5 4.5a1 1 0 001.414-1.414l-4.5-4.5A8 8 0 0010 2zm-6 8a6 6 0 1112 0 6 6 0 01-12 0z"/>
+                        </svg>
+                        <input 
+                            type="text" 
+                            id="companySearchInput"
+                            class="search-input" 
+                            placeholder="Enter company name"
+                            autocomplete="off"
+                        />
+                        <p th:if="${error != null}" th:text="${error}"></p>
+                    </div>
+                </div>
+
+                <!-- Step 2: Company Found -->
+                <div id="step2" class="step-content">
+                    <h1 class="heading">Let's find your Company</h1>
+                    <p class="subheading">
+                        Nearly 5 million startups already have a Wellfound profile. We'll look for yours, and if
+                        you use an applicant tracking system, we'll help find the jobs you've already posted.
+                    </p>
+                    
+                    <form id="form-step2" onsubmit="handleStep2(event)">
+                        <!-- Company found card -->
+                        <div class="company-card">
+                            <img id="companyLogo" src="https://via.placeholder.com/48" alt="Company logo" class="company-logo" />
+                            <div class="company-info">
+                                <h3 class="company-name" id="companyName">HP</h3>
+                                <a id="companyUrl" href="https://hp.com" class="company-url">https://hp.com</a>
+                            </div>
+                            <a href="#" onclick="goToStep(1); return false;" class="change-link">Change</a>
+                        </div>
+
+                        <!-- Hiring roles -->
+                        <div class="form-group">
+                            <label class="form-label">What roles are you hiring for?<span class="required">*</span></label>
+                            <p class="form-hint">Select all that apply.</p>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="roles" value="software-engineers" checked />
+                                    <span>Software Engineers</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="roles" value="product-managers" />
+                                    <span>Product Managers</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="roles" value="designers" />
+                                    <span>Designers</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="roles" value="sales" />
+                                    <span>Sales</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="roles" value="other" />
+                                    <span>Other</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Funding -->
+                        <div class="form-group">
+                            <label class="form-label">How much funding has your company raised so far?<span class="required">*</span></label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="funding" value="0-1m" checked />
+                                    <span>$0-1M</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="funding" value="1-10m" />
+                                    <span>$1-10M</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="funding" value="11-50m" />
+                                    <span>$11-50M</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="funding" value="51m+" />
+                                    <span>$51M+</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="button-row">
+                            <button type="submit" class="btn btn-primary">Next up: Get recruiter access</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Step 3: Create Account -->
+                <div id="step3" class="step-content">
+                    <h1 class="heading">Let's create your Account</h1>
+                    
+                    <form id="form-step3" onsubmit="handleStep3(event)">
+                        <h2 class="section-heading">About your Company</h2>
+                        <p class="section-hint">Keep in mind you can always update this later</p>
+
+                        <!-- Company Name -->
+                        <div class="form-group">
+                            <label class="form-label">Company Name<span class="required">*</span></label>
+                            <input type="text" id="newCompanyName" name="companyName" class="form-input" required />
+                        </div>
+
+                        <!-- Logo Upload -->
+                        <div class="form-group">
+                            <label class="form-label">Logo<span class="required">*</span></label>
+                            <div class="upload-box">
+                                <button type="button" class="btn btn-secondary" onclick="document.getElementById('logoUpload').click()">
+                                    <svg class="upload-icon" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 4l-4 4h3v6h2v-6h3l-4-4zm-6 12h12v2H6v-2z"/>
+                                    </svg>
+                                    Upload Logo
+                                </button>
+                                <input type="file" id="logoUpload" accept="image/*" style="display: none;" />
+                                <p class="upload-hint">or drag it in</p>
+                            </div>
+                        </div>
+
+                        <!-- Work Email -->
+                        <div class="form-group">
+                            <label class="form-label">Work Email<span class="required">*</span></label>
+                            <p class="form-hint">Work email should match company domain</p>
+                            <input type="email" name="workEmail" class="form-input" placeholder="vk27092002@gmail.com" required />
+                        </div>
+
+                        <!-- Website -->
+                        <div class="form-group">
+                            <label class="form-label">Website<span class="required">*</span></label>
+                            <input type="url" name="website" class="form-input" required />
+                        </div>
+
+                        <!-- Location -->
+                        <div class="form-group">
+                            <label class="form-label">Location<span class="required">*</span></label>
+                            <div class="search-box-simple">
+                                <svg class="search-icon" viewBox="0 0 24 24" fill="currentColor">
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M10 2a8 8 0 105.293 14.707l4.5 4.5a1 1 0 001.414-1.414l-4.5-4.5A8 8 0 0010 2zm-6 8a6 6 0 1112 0 6 6 0 01-12 0z"/>
+                                </svg>
+                                <input type="text" name="location" class="search-input" placeholder="e.g. San Francisco" required />
+                            </div>
+                        </div>
+
+                        <!-- Markets -->
+                        <div class="form-group">
+                            <label class="form-label">Markets<span class="required">*</span></label>
+                            <div class="search-box-simple">
+                                <svg class="search-icon" viewBox="0 0 24 24" fill="currentColor">
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M10 2a8 8 0 105.293 14.707l4.5 4.5a1 1 0 001.414-1.414l-4.5-4.5A8 8 0 0010 2zm-6 8a6 6 0 1112 0 6 6 0 01-12 0z"/>
+                                </svg>
+                                <input type="text" name="markets" class="search-input" placeholder="e.g. Mobile, Blockchain" required />
+                            </div>
+                        </div>
+
+                        <!-- Number of Employees -->
+                        <div class="form-group">
+                            <label class="form-label">Number of employees<span class="required">*</span></label>
+                            <select name="numEmployees" class="form-select" required>
+                                <option value="">-</option>
+                                <option value="1-10">1-10</option>
+                                <option value="11-50">11-50</option>
+                                <option value="51-200">51-200</option>
+                                <option value="201-500">201-500</option>
+                                <option value="501+">501+</option>
+                            </select>
+                        </div>
+
+                        <!-- One-line pitch -->
+                        <div class="form-group">
+                            <label class="form-label">One-line pitch</label>
+                            <p class="form-hint">Describe what your company does in just a few words</p>
+                            <input type="text" name="pitch" class="form-input" placeholder="e.g. A platform for startups" maxlength="100" oninput="updateCharCount(this)" />
+                            <p class="char-count" id="charCount">100</p>
+                        </div>
+
+                        <!-- About You Section -->
+                        <h2 class="section-heading">About you</h2>
+                        <p class="section-hint">Keep in mind you can always update this later</p>
+
+                        <!-- Photo Upload -->
+                        <div class="form-group">
+                            <div class="photo-upload">
+                                <div class="avatar-placeholder">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" class="avatar-icon">
+                                        <circle cx="12" cy="8" r="4"/>
+                                        <path d="M4 20c0-4 4-6 8-6s8 2 8 6"/>
+                                    </svg>
+                                </div>
+                                <button type="button" class="btn btn-secondary" onclick="document.getElementById('photoUpload').click()">Upload a new photo</button>
+                                <input type="file" id="photoUpload" accept="image/*" style="display: none;" />
+                                <p class="temp"></p>
+                            </div>
+                        </div>
+
+                        <!-- Name -->
+                        <div class="form-group">
+                            <label class="form-label">Name<span class="required">*</span></label>
+                            <input type="text" name="userName" class="form-input" placeholder="Vivek Kumar" required />
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="form-group">
+                            <label class="form-label">Phone (US only)</label>
+                            <input type="number" name="phone" class="form-input" placeholder="(000)-000-0000" />
+                        </div>
+
+                        <!-- Role -->
+                        <div class="form-group">
+                            <label class="form-label">Your role<span class="required">*</span></label>
+                            <select name="role" class="form-select" required>
+                                <option value="">-</option>
+                                <option value="founder">Founder</option>
+                                <option value="recruiter">Recruiter</option>
+                                <option value="hr">HR Manager</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <!-- Terms checkbox -->
+                        <div class="form-group">  
+                            <label class="checkbox-label terms-label">
+                                <input type="checkbox" name="terms" required />
+                                <span>I have read and accepted the <a href="#" class="link">Guidelines</a> and <a href="#" class="link">Terms of Service</a></span>
+                            </label>
+                        </div>
+
+                        <div class="button-row">
+                            <button type="button" class="btn btn-ghost" onclick="goToStep(1)">Back</button>
+                            <button type="submit" class="btn btn-primary">Next up: Invite your team</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Help button -->
+            <button class="help-button" type="button" aria-label="Help">Help</button>
+        </main>
+    </div>
+
+    <script th:src="@{/js/onboarding.js}"></script>
+</body>
+</html>

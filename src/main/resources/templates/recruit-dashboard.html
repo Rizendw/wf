@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard • Wellfound Recruit Clone</title>
+    <link th:href="@{/css/recruit-dashboard.css}" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://pbs.twimg.com/profile_images/1592590479065075713/JKdDlBeu_400x400.jpg"/>
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a class="logo" href="/">W:</a>
+                <div class="nav-menu">
+                    <a href="/recruit-dashboard" class="nav-item active">Dashboard</a>
+                    
+                    <!-- Jobs Dropdown -->
+                    <div class="nav-item-dropdown">
+                        <button class="nav-item dropdown-btn">Jobs</button>
+                        <div class="dropdown-menu">
+                            <a href="/jobs">All Jobs</a>
+                            <a href="/jobs/new">Post New Job</a>
+                            <a href="/jobs/drafts">Drafts</a>
+                            <a href="/jobs/active">Active Jobs</a>
+                            <a href="/jobs/closed">Closed Jobs</a>
+                        </div>
+                    </div>
+
+                    <!-- Applicants Dropdown -->
+                    <div class="nav-item-dropdown">
+                        <button class="nav-item dropdown-btn">Applicants</button>
+                        <div class="dropdown-menu">
+                            <a href="/applicants">All Applicants</a>
+                            <a href="/applicants/new">New Applications</a>
+                            <a href="/applicants/screening">Screening</a>
+                            <a href="/applicants/interviews">Interviews</a>
+                            <a href="/applicants/offers">Offers</a>
+                        </div>
+                    </div>
+
+                    <!-- Find Talent Dropdown -->
+                    <div class="nav-item-dropdown">
+                        <button class="nav-item dropdown-btn">Find Talent</button>
+                        <div class="dropdown-menu">
+                            <a href="/source">Source Candidates</a>
+                            <a href="/source/saved">Saved Searches</a>
+                            <a href="/source/advanced">Advanced Search</a>
+                        </div>
+                    </div>
+
+                    <!-- Messages Dropdown -->
+                    <div class="nav-item-dropdown">
+                        <button class="nav-item dropdown-btn">Messages</button>
+                        <div class="dropdown-menu">
+                            <a href="/messages">All Messages</a>
+                            <a href="/messages/unread">Unread</a>
+                        </div>
+                    </div>
+
+                    <!-- ATS Dropdown -->
+                    <div class="nav-item-dropdown">
+                        <button class="nav-item dropdown-btn">ATS</button>
+                        <div class="dropdown-menu">
+                            <a href="/ats">ATS Dashboard</a>
+                            <a href="/ats/track">Track Pipeline</a>
+                            <a href="/ats/integrations">Integrations</a>
+                            <a href="/ats/settings">ATS Settings</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-right">
+                <button class="search-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+                <button class="discover-btn">Discover Recruit Pro</button>
+                <button class="settings-btn">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <circle cx="12" cy="12" r="1"></circle>
+                        <circle cx="12" cy="5" r="1"></circle>
+                        <circle cx="12" cy="19" r="1"></circle>
+                    </svg>
+                </button>
+                <button class="notifications-btn">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span class="notification-dot"></span>
+                </button>
+                
+                <!-- User Profile Dropdown -->
+                <div class="nav-item-dropdown">
+                    <button class="profile-btn">
+                        <img src="https://via.placeholder.com/32" alt="Profile" class="profile-img">
+                        <span class="profile-name">Vivek Kumar</span>
+                        <span class="profile-email">kumar and kumari</span>
+                    </button>
+                    <div class="dropdown-menu profile-menu">
+                        <a href="/profile">My Profile</a>
+                        <a href="/team">Edit Profile</a>
+                        <a href="/company">Create new Company</a>
+                        <a href="/billing">Switch To Job Search</a>
+                        <a href="/logout">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <div class="greeting">
+                    <img src="https://via.placeholder.com/48" alt="Avatar" class="avatar">
+                    <h1>Hello, Vivek!</h1>
+                </div>
+                <div class="header-controls">
+                    <label class="metrics-toggle">
+                        <input type="checkbox" checked />
+                        <span>Only my metrics</span>
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </label>
+                    <span class="last-refreshed">Last refreshed: about 4 hours ago</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Cards -->
+        <section class="stats-section">
+            <div class="stats-grid">
+                <!-- Applicants Stats -->
+                <div class="stat-card">
+                    <div class="card-header">
+                        <h2>Applicants</h2>
+                        <span class="date-range">14 days</span>
+                    </div>
+                    <div class="stat-row">
+                        <div class="stat-item">
+                            <div class="stat-value">0</div>
+                            <div class="stat-label">applicants</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">0</div>
+                            <div class="stat-label">matches</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">0</div>
+                            <div class="stat-label">messages</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sourcing Stats -->
+                <div class="stat-card">
+                    <div class="card-header">
+                        <h2>Sourcing</h2>
+                        <span class="date-range">14 days</span>
+                    </div>
+                    <div class="stat-row">
+                        <div class="stat-item">
+                            <div class="stat-value">0</div>
+                            <div class="stat-label">views</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">0</div>
+                            <div class="stat-label">pitches</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">0</div>
+                            <div class="stat-label">matches</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature Cards -->
+        <section class="features-section">
+            <div class="features-grid">
+                <!-- Feature 1 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+                            <polyline points="13 2 13 9 20 9"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Find top-quality talent for your startup</h3>
+                    <p>Unique filters help cut through the noise by looking for the signal that truly matter to your team.</p>
+                    <a href="/source" class="feature-btn">Source talent</a>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                    </div>
+                    <h3>Fast-track your workflow with pitch templates</h3>
+                    <p>Set up, save and reuse your pitch templates to reduce work and increase candidate outreach.</p>
+                    <a href="/templates" class="feature-btn">Create templates</a>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"></path>
+                        </svg>
+                    </div>
+                    <h3>Collaborate with your team more efficiently</h3>
+                    <p>Bookmark candidates, leave notes, and share with your team to speed up your hiring process.</p>
+                    <a href="/invite" class="feature-btn">Invite team members</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activity Feed -->
+        <section class="activity-section">
+            <div class="activity-header">
+                <h2>Activity Feed</h2>
+                <p>Here's a reminder of what you and your team have been up to recently</p>
+                <label class="activity-toggle">
+                    <input type="checkbox" />
+                    <span>Only my activity</span>
+                </label>
+            </div>
+            <div class="activity-feed">
+                <div class="activity-placeholder">
+                    <p>No recent activity. Get started by posting a job or searching for your ideal candidate.</p>
+                    <div class="activity-actions">
+                        <a href="/jobs/new" class="activity-link">Post a job</a>
+                        <a href="/source" class="activity-link">Source talent</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Help Button -->
+    <button class="help-button">Help</button>
+
+    <script th:src="@{/js/recruit-dashboard.js}"></script>
+</body>
+</html>

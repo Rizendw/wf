@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Onboarding | Wellfound Clone</title>
+    <link th:href="@{/css/create-user-form.css}" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://pbs.twimg.com/profile_images/1592590479065075713/JKdDlBeu_400x400.jpg"/>
+</head>
+
+<body>
+<!-- Header -->
+<header class="site-header">
+    <div class="container">
+        <a class="logo" href="/">wellfound:</a>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="main-content">
+    <!-- Progress Stepper -->
+    <div class="stepper-container">
+        <div class="stepper" id="stepper">
+            <div class="step" id="step-1" data-step="1"><span class="step-label">Email Verification</span></div>
+            <div class="step-line"></div>
+            <div class="step" id="step-2" data-step="2"><span class="step-label">Profile</span></div>
+            <div class="step-line"></div>
+            <div class="step" id="step-3" data-step="3"><span class="step-label">Preferences</span></div>
+            <div class="step-line"></div>
+            <div class="step" id="step-4" data-step="4"><span class="step-label">Culture</span></div>
+            <div class="step-line"></div>
+            <div class="step" id="step-5" data-step="5"><span class="step-label">Resume/CV</span></div>
+            <div class="step-line"></div>
+            <div class="step done" id="step-6" data-step="6" aria-current="false">
+                <svg class="check-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                </svg>
+                <span class="step-label">Done</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 1: Email Verification -->
+    <section id="section-1" class="section active" aria-labelledby="h-step-1">
+        <div class="page-heading">
+            <h1 id="h-step-1">Enter Your password</h1>
+        </div>
+
+        <div class="verification-card">
+            <p class="card-instruction">Set password of your account</p>
+
+            <div class="code-input-wrapper">
+                <input type="text" id="verificationCode" class="code-input" placeholder="Enter your password"
+                       aria-describedby="verifyHelp" />
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-verify" id="verifyBtn" type="button">Set Password</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Step 2: Profile -->
+    <section id="section-2" class="section" aria-labelledby="h-step-2">
+        <div class="page-heading">
+            <h1 id="h-step-2">Complete Your Profile</h1>
+            <p class="page-subtitle">Help us get to know you better</p>
+        </div>
+
+        <form class="form-card" id="profileForm" novalidate>
+            <div class="form-group">
+                <label class="form-label">Full Name <span class="required">*</span></label>
+                <input name="fullName" type="text" class="form-input" placeholder="Enter your full name" required />
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Email <span class="required">*</span></label>
+                <input name="email" type="email" class="form-input" placeholder="your@email.com" required />
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Phone Number</label>
+                <input name="phone" type="tel" class="form-input" placeholder="+1 (555) 000-0000" />
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Current Location <span class="required">*</span></label>
+                <input name="location" type="text" class="form-input" placeholder="City, Country" required />
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Headline</label>
+                <input name="headline" type="text" class="form-input" placeholder="e.g. Product Manager at Tech Startup" />
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Bio</label>
+                <textarea name="bio" class="form-input" rows="4" placeholder="Tell us about yourself..."></textarea>
+            </div>
+
+            <div class="button-group">
+                <button type="button" class="btn btn-secondary" data-prev="1">Back</button>
+                <button type="submit" class="btn btn-primary">Next: Preferences</button>
+            </div>
+        </form>
+    </section>
+
+    <!-- Step 3: Preferences -->
+    <section id="section-3" class="section" aria-labelledby="h-step-3">
+        <div class="page-heading">
+            <h1 id="h-step-3">Job Preferences</h1>
+            <p class="page-subtitle">What are you looking for in your next opportunity?</p>
+        </div>
+
+        <form class="form-card" id="preferencesForm" novalidate>
+            <div class="form-group">
+                <label class="form-label">Preferred Roles <span class="required">*</span></label>
+                <div class="checkbox-group">
+                    <label class="checkbox-label"><input type="checkbox" name="roles" value="engineer" /><span>Software
+                Engineer</span></label>
+                    <label class="checkbox-label"><input type="checkbox" name="roles" value="product" /><span>Product
+                Manager</span></label>
+                    <label class="checkbox-label"><input type="checkbox" name="roles"
+                                                         value="designer" /><span>Designer</span></label>
+                    <label class="checkbox-label"><input type="checkbox" name="roles"
+                                                         value="marketing" /><span>Marketing</span></label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Experience Level <span class="required">*</span></label>
+                <div class="radio-group">
+                    <label class="radio-label"><input type="radio" name="experience" value="junior" /><span>Junior (0–2
+                years)</span></label>
+                    <label class="radio-label"><input type="radio" name="experience" value="mid" /><span>Mid-level (2–5
+                years)</span></label>
+                    <label class="radio-label"><input type="radio" name="experience" value="senior" /><span>Senior (5+
+                years)</span></label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Preferred Work Type</label>
+                <div class="radio-group">
+                    <label class="radio-label"><input type="radio" name="workType" value="remote" /><span>Remote</span></label>
+                    <label class="radio-label"><input type="radio" name="workType" value="onsite" /><span>On-site</span></label>
+                    <label class="radio-label"><input type="radio" name="workType" value="hybrid" /><span>Hybrid</span></label>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button type="button" class="btn btn-secondary" data-prev="2">Back</button>
+                <button type="submit" class="btn btn-primary">Next: Culture</button>
+            </div>
+        </form>
+    </section>
+
+    <!-- Step 4: Culture -->
+    <section id="section-4" class="section" aria-labelledby="h-step-4">
+        <div class="page-heading">
+            <h1 id="h-step-4">Company Culture Fit</h1>
+            <p class="page-subtitle">What kind of work environment suits you?</p>
+        </div>
+
+        <form class="form-card" id="cultureForm" novalidate>
+            <div class="form-group">
+                <label class="form-label">Ideal Company Stage <span class="required">*</span></label>
+                <div class="radio-group">
+                    <label class="radio-label"><input type="radio" name="stage" value="seed" /><span>Seed / Early
+                Stage</span></label>
+                    <label class="radio-label"><input type="radio" name="stage" value="growth" /><span>Growth
+                Stage</span></label>
+                    <label class="radio-label"><input type="radio" name="stage" value="late" /><span>Late Stage /
+                Scale</span></label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Industry Interests <span class="required">*</span></label>
+                <div class="checkbox-group">
+                    <label class="checkbox-label"><input type="checkbox" name="industry" value="ai" /><span>AI/ML</span></label>
+                    <label class="checkbox-label"><input type="checkbox" name="industry"
+                                                         value="fintech" /><span>Fintech</span></label>
+                    <label class="checkbox-label"><input type="checkbox" name="industry"
+                                                         value="healthcare" /><span>Healthcare</span></label>
+                    <label class="checkbox-label"><input type="checkbox" name="industry"
+                                                         value="saas" /><span>SaaS</span></label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Values & Benefits</label>
+                <div class="checkbox-group">
+                    <label class="checkbox-label"><input type="checkbox" name="benefits" value="equity" /><span>Equity / Stock
+                Options</span></label>
+                    <label class="checkbox-label"><input type="checkbox" name="benefits" value="learning" /><span>Learning &
+                Development</span></label>
+                    <label class="checkbox-label"><input type="checkbox" name="benefits" value="diversity" /><span>Diversity &
+                Inclusion</span></label>
+                    <label class="checkbox-label"><input type="checkbox" name="benefits" value="impact" /><span>Social
+                Impact</span></label>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button type="button" class="btn btn-secondary" data-prev="3">Back</button>
+                <button type="submit" class="btn btn-primary">Next: Resume/CV</button>
+            </div>
+        </form>
+    </section>
+
+    <!-- Step 5: Resume/CV -->
+    <section id="section-5" class="section" aria-labelledby="h-step-5">
+        <div class="page-heading">
+            <h1 id="h-step-5">Upload Your Resume</h1>
+            <p class="page-subtitle">Share your professional experience with startups</p>
+        </div>
+
+        <form class="form-card" id="resumeForm" novalidate>
+            <div class="form-group">
+                <label class="form-label">Resume/CV File <span class="required">*</span></label>
+                <!-- <div class="upload-area" id="uploadArea" tabindex="0" role="button" aria-label="Upload resume">
+                  <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                  </svg>
+                  <p class="upload-title">Drag and drop your file here</p>
+                  <p class="upload-subtitle">or click to browse</p>
+                  <p class="upload-hint">PDF, DOC, DOCX (Max 5MB)</p>
+                  <input id="resumeFile" name="resume" type="file" class="file-input" accept=".pdf,.doc,.docx" required />
+                </div> -->
+                <div class="upload-area" id="uploadArea" tabindex="0" role="button" aria-label="Upload resume">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p class="upload-title">Drag and drop your file here</p>
+                    <p class="upload-subtitle">or click to browse</p>
+                    <p class="upload-hint">PDF, DOC, DOCX (Max 5MB)</p>
+                    <input id="resumeFile" name="resume" type="file" class="file-input" accept=".pdf,.doc,.docx" required />
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">LinkedIn Profile (Optional)</label>
+                <input name="linkedin" type="url" class="form-input" placeholder="https://linkedin.com/in/yourprofile" />
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Portfolio/Website (Optional)</label>
+                <input name="portfolio" type="url" class="form-input" placeholder="https://yourportfolio.com" />
+            </div>
+
+            <div class="button-group">
+                <button type="button" class="btn btn-secondary" data-prev="4">Back</button>
+                <button type="submit" class="btn btn-primary">
+                    Complete Profile
+                </button>
+
+            </div>
+        </form>
+    </section>
+
+    <!-- Step 6: Done -->
+    <section id="section-6" class="section" aria-labelledby="h-step-6">
+        <div class="success-container">
+            <div class="success-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                </svg>
+            </div>
+            <h1 id="h-step-6">You're All Set!</h1>
+            <p class="success-subtitle">Your profile is complete. You're ready to explore amazing startup opportunities.</p>
+            <div class="success-actions">
+                <a href="/jobs" class="btn btn-primary">Explore Jobs</a>
+                <a href="/profile" class="btn btn-secondary">View Profile</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Help Button -->
+<button class="help-button" type="button">Help</button>
+
+<script th:src="@{/js/create-user-form.js}"></script>
+</body>
+
+</html>

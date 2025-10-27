@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Login Page</title>
+
+    <link rel="icon" type="image/png" href="https://pbs.twimg.com/profile_images/1592590479065075713/JKdDlBeu_400x400.jpg"/>
+    <link rel="stylesheet" href="/css/login.css" th:href="@{/css/login.css}" />
+</head>
+<body>
+<div class="login-container">
+    <div class="left-panel">
+        <div class="login-box">
+            <h1>wellfound<span class="dot">:</span></h1>
+            <h2>Login</h2>
+            <p>Find the job made for you!</p>
+
+            <!-- Google OAuth login as a link -->
+            <a class="google-btn" th:href="@{/oauth2/authorization/google}">
+                <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google Icon"/>
+                Log in with Google
+            </a>
+
+            <div class="divider"><span>or Login with Email</span></div>
+
+            <div th:if="${param.error}">
+                <p style="color: red;">Invalid username or password</p>
+            </div>
+
+            <div th:if="${param.logout}">
+                <p style="color: green;">You have been logged out successfully</p>
+            </div>
+
+            <!-- Email/password login form -->
+            <form th:action="@{/authenticateTheUser}" method="post">
+                <!-- If using Spring Security defaults, the names are 'username' and 'password' -->
+                <input type="email" name="username" placeholder="Email" required/>
+                <input type="password" name="password" placeholder="Password" required />
+                <a th:href="@{/forgot-password}" class="forgot-link">Forgot password?</a>
+
+                <button type="submit" class="login-btn">Log in</button>
+            </form>
+
+            <p class="register-text">
+                Not registered? <a th:href="@{/register}">Create an Account</a>
+            </p>
+        </div>
+    </div>
+
+    <div class="right-panel">
+        <!-- Image from /src/main/resources/static/assets/login.png -->
+        <img alt="Login Illustration"
+             src="/css/assets/login.png"
+             th:src="@{css/assets/login.png}" />
+    </div>
+</div>
+</body>
+</html>

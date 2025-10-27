@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My Applications</title>
+    <link rel="stylesheet" href="/css/discover.css" />
+</head>
+<body>
+<h2>My Applications</h2>
+
+<div class="application-list">
+    <div th:each="app : ${applications}" class="job-card">
+        <h3 th:text="${app.jobDetails.jobTitle}">Job Title</h3>
+        <p th:text="${app.jobDetails.company.companyName}">Company</p>
+        <p th:text="${app.jobDetails.location.cityName}">Location</p>
+        <p th:text="'Applied on: ' + ${#temporals.format(app.appliedAt, 'dd MMM yyyy')}">Applied Date</p>
+
+        <!-- Status badge -->
+        <span th:if="${app.status == 'APPLIED'}" class="badge gray">In Review</span>
+        <span th:if="${app.status == 'SHORTLISTED'}" class="badge green">Shortlisted</span>
+        <span th:if="${app.status == 'REJECTED'}" class="badge red">Rejected</span>
+
+        <a th:href="@{'/jobs/' + ${app.jobDetails.id}}" class="btn">View Job</a>
+    </div>
+</div>
+</body>
+</html>

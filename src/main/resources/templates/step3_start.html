@@ -1,0 +1,24 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Start recruitment</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}" />
+</head>
+<body>
+<main class="container">
+    <h1>You're all set</h1>
+    <ol class="steps"><li>Details</li><li>Invite</li><li class="active">Start</li></ol>
+
+
+    <p>Click below to create your company and start recruiting.</p>
+
+
+    <form th:action="@{/onboarding/finish}" method="post">
+        <button type="submit">Start recruiting</button>
+    </form>
+
+
+    <p style="margin-top:16px;"><a th:href="@{/companies/new}">← Back to details</a></p>
+</main>
+</body>
+</html>

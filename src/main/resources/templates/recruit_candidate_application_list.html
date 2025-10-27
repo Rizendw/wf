@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Applications</title>
+    <link rel="stylesheet" href="/css/recruit-dashboard.css">
+
+</head>
+<body>
+<h2>Applicants</h2>
+
+<div class="applicant-list" style="overflow-y: scroll; height: 600px;">
+    <div th:each="app : ${applications}" class="applicant-card">
+        <img th:if="${app.candidate.profilePhoto != null}"
+             th:src="${app.candidate.profilePhoto.url}"
+             alt="Profile" width="60"/>
+<!--        <img th:unless="${app.candidate.profilePhoto != null}"-->
+<!--             src="/images/default-profile.png"-->
+<!--             alt="No profile" width="60"/>-->
+
+        <h3 th:text="${app.candidate.name}">Name</h3>
+        <p th:text="${app.candidate.bio}">Headline</p>
+        <p th:text="'Skills: ' + ${#strings.listJoin(applicationSkills[app.id], ', ')}">Skills</p>
+        <p th:text="'Experience: ' + ${app.candidate.experiences.size()} + ' entries'">Experience</p>
+
+        <!-- Status Badge -->
+        <span th:if="${app.status == 'SHORTLISTED'}" class="badge green">Shortlisted</span>
+        <span th:if="${app.status == 'REJECTED'}" class="badge red">Rejected</span>
+        <span th:if="${app.status == 'APPLIED'}" class="badge gray">Applied</span>
+
+        <!-- Actions -->
+        <form th:action="@{'/recruit/applications/' + ${app.id} + '/shortlist'}" method="post">
+            <button type="submit">Shortlist</button>
+        </form>
+        <form th:action="@{'/recruit/applications/' + ${app.id} + '/reject'}" method="post">
+            <button type="submit">Reject</button>
+        </form>
+        <form th:action="@{'/recruit/applications/' + ${app.id} + '/bookmark'}" method="post">
+            <button type="submit">Bookmark</button>
+        </form>
+
+        <a th:href="@{'/profile/' + ${app.candidate.id}}">View Profile</a>
+    </div>
+</div>
+</body>
+</html>

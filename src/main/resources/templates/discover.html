@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta charset="utf-8" />
+    <title>Discover • Wellfound Clone</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link th:href="@{/css/discover.css}" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://pbs.twimg.com/profile_images/1592590479065075713/JKdDlBeu_400x400.jpg"/>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container row between center" style="margin-bottom: 6px;margin-top: 6px;">
+        <a class="brand" href="/">Wellfound</a>
+        <nav class="nav">
+          <a href="/jobs">Jobs</a>
+          <a href="/">Startups</a>
+          <a class="active" href="/discover">Discover</a>
+        </nav>
+        <div class="actions">
+          <a class="btn ghost" href="/login" rel="nofollow">Log in</a>
+          <a class="btn" href="/signup" rel="nofollow">Sign up</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Page Title -->
+      <section class="section hero">
+        <div class="container">
+          <h1 class="h1">Discover</h1>
+          <p class="lede">Explore startup hubs, trending categories, founder stories, and curated lists.</p>
+        </div>
+      </section>
+
+      <!-- Locations -->
+      <section class="section">
+        <div class="container header-row">
+          <h2 class="h2">Locations</h2>
+          <a class="link" href="/">View all</a>
+        </div>
+        <div class="container grid-3 cards">
+          <a class="card" href="/">
+            <h3 class="h3">Remote</h3>
+            <p>6.6k startups currently hiring</p>
+          </a>
+          <a class="card" href="/">
+            <h3 class="h3">Austin</h3>
+            <p>242 startups currently hiring</p>
+          </a>
+          <a class="card dim" href="/">
+            <h3 class="h3">San Francisco</h3>
+            <p>Explore roles and teams</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- Categories -->
+      <section class="section">
+        <div class="container header-row">
+          <h2 class="h2">Categories</h2>
+          <a class="link" href="/">Browse all</a>
+        </div>
+        <div class="container">
+          <ul class="chip-list">
+            <li><a class="chip" href="/">AI/ML</a></li>
+            <li><a class="chip" href="/">Healthcare</a></li>
+            <li><a class="chip" href="/">SaaS</a></li>
+            <li><a class="chip" href="/">Cybersecurity</a></li>
+            <li><a class="chip" href="/">Robotics</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Founder Spotlight -->
+      <section class="section callout">
+        <div class="container grid-2">
+          <div>
+            <h2 class="h2">Founder Spotlight</h2>
+            <p class="dim">From the Founders: insights from builders on their journey, lessons, and what’s next.</p>
+            <a class="btn" href="/">See interviews</a>
+          </div>
+          <article class="spotlight card">
+            <p class="quote">
+              “I wanted the freedom and leverage to pursue big ideas—building was the only way to get there.”
+            </p>
+            <p class="byline">Nathan Clark, Co‑Founder of Ganymede</p>
+            <a class="link" href="/">Read interview</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Featured Lists -->
+      <section class="section">
+        <div class="container header-row">
+          <h2 class="h2">Featured Lists</h2>
+          <a class="link" href="/">View more</a>
+        </div>
+        <div class="container grid-3 cards">
+          <a class="card" href="/">
+            <h3 class="h3">From the Founder | Medbill AI</h3>
+            <p>Journey, origin, and what’s next with founder Julien Nakache.</p>
+          </a>
+          <a class="card" href="/">
+            <h3 class="h3">From the Founder | Firstcard</h3>
+            <p>Early lessons and building in fintech with Kenji Niwa.</p>
+          </a>
+          <a class="card" href="/">
+            <h3 class="h3">From the Founder | Kero Sports</h3>
+            <p>On product, team, and growth with Tomash Devenishek.</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="section cta">
+        <div class="container cta-box">
+          <h2 class="h2">Find what’s next</h2>
+          <p class="dim">Discover startups, roles, and stories shaping the future of tech.</p>
+          <div class="row gap">
+            <a class="btn" href="/">Browse jobs</a>
+            <a class="btn ghost" href="/">Explore startups</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container grid-4">
+        <div>
+          <div class="brand brand-invert">Wellfound</div>
+          <p class="dim">Startup jobs, insights, and tools.</p>
+        </div>
+        <div>
+          <h4 class="h4">Candidates</h4>
+          <ul class="link-list">
+            <li><a href="/">Startup Jobs</a></li>
+            <li><a href="/">Salary Data</a></li>
+            <li><a href="/">Remote</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="h4">Recruiters</h4>
+          <ul class="link-list">
+            <li><a href="/">Overview</a></li>
+            <li><a href="/">Pricing</a></li>
+            <li><a href="/">Autopilot</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="h4">Company</h4>
+          <ul class="link-list">
+            <li><a href="/">Terms</a></li>
+            <li><a href="/">Privacy</a></li>
+            <li><a href="/">Discover</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footnote">
+        <small>© Wellfound</small>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta charset="utf-8" />
+    <title>Candidates • Wellfound Clone</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link th:href="@{/css/overview.css}" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://pbs.twimg.com/profile_images/1592590479065075713/JKdDlBeu_400x400.jpg"/>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container row between center" style="margin: 6px 0 6px 0;">
+        <a class="brand" href="/">Wellfound</a>
+        <nav class="nav">
+          <a href="/jobs">Jobs</a>
+          <a href="/">Startups</a>
+          <a class="active" href="/">For candidates</a>
+        </nav>
+        <div class="actions">
+          <a class="btn ghost" href="/login" rel="nofollow">Log in</a>
+          <a class="btn" href="/signup" rel="nofollow">Sign up</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="section hero">
+        <div class="container">
+          <h1 class="h1">Create a profile and apply in one click</h1>
+          <p class="lede">A personalized and private job search with salary and details upfront—no cover letters required.</p>
+          <div class="row gap hero-ctas">
+            <a class="btn lg" href="/signup" rel="nofollow">Get started</a>
+            <a class="btn lg ghost" href="/">Browse jobs</a>
+          </div>
+          <ul class="tag-list">
+            <li><a href="/">Remote</a></li>
+            <li><a href="/">Software Engineer</a></li>
+            <li><a href="/">Product Designer</a></li>
+            <li><a href="/">Marketing</a></li>
+            <li><a href="/">Data Science</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section class="section">
+        <div class="container header-row">
+          <h2 class="h2">How it works</h2>
+        </div>
+        <div class="container grid-3 cards">
+          <div class="card">
+            <h3 class="h3">Build your profile</h3>
+            <p>Show skills, preferences, and work style so companies know exactly who you are.</p>
+          </div>
+          <div class="card">
+            <h3 class="h3">See details upfront</h3>
+            <p>View salary, equity, stage, and more before you ever apply.</p>
+          </div>
+          <div class="card">
+            <h3 class="h3">Apply in one click</h3>
+            <p>Your profile is your application—send it instantly and track responses.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured profile -->
+      <section class="section callout">
+        <div class="container grid-2">
+          <div>
+            <h2 class="h2">Get featured</h2>
+            <p class="dim">Apply to be featured and get surfaced to top recruiters and teams searching for your skills.</p>
+            <a class="btn" href="/">Apply to be featured</a>
+            <p class="note">It’s 100% free.</p>
+          </div>
+          <div class="card">
+            <h3 class="h3">Why go featured?</h3>
+            <ul class="check-list">
+              <li>Increase visibility to companies hiring now.</li>
+              <li>Show up in relevant recruiter searches more often.</li>
+              <li>Fast-track intros to teams that fit your goals.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Salary data -->
+      <section class="section">
+        <div class="container header-row">
+          <h2 class="h2">Know your market</h2>
+          <a class="link" href="/">See salary data</a>
+        </div>
+        <div class="container grid-3 cards">
+          <a class="card" href="/">
+            <h3 class="h3">Software Engineer</h3>
+            <p>See salary and equity by level, location, and company size.</p>
+          </a>
+          <a class="card" href="/">
+            <h3 class="h3">Product Designer</h3>
+            <p>Benchmark pay and negotiate with confidence.</p>
+          </a>
+          <a class="card" href="/">
+            <h3 class="h3">Data Scientist</h3>
+            <p>Understand tradeoffs across roles and stages.</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section class="section">
+        <div class="container header-row">
+          <h2 class="h2">What candidates say</h2>
+        </div>
+        <div class="container grid-3 cards">
+          <article class="card">
+            <p>“I got my tech job on Wellfound 4 years ago and I’m still happy—great culture and unlimited PTO.”</p>
+          </article>
+          <article class="card">
+            <p>“I got my current job at a startup entirely through the site last year—it’s super easy to use.”</p>
+          </article>
+          <article class="card">
+            <p>“I can’t imagine my day to day without this platform—life would be a lot more difficult.”</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- From the blog -->
+      <section class="section">
+        <div class="container header-row">
+          <h2 class="h2">From the blog</h2>
+          <a class="link" href="/">More posts</a>
+        </div>
+        <div class="container grid-3 cards">
+          <a class="card" href="/">
+            <h3 class="h3">Is crypto all PR?</h3>
+            <p>Either crypto has a great PR team, or the medium is truly taking the world by storm.</p>
+          </a>
+          <a class="card" href="/">
+            <h3 class="h3">Remote keeps rising</h3>
+            <p>It feels like remote has been the top conversation in tech for years.</p>
+          </a>
+          <a class="card" href="/">
+            <h3 class="h3">Women lead the way</h3>
+            <p>Women-led businesses generate over 1.8 trillion dollars in the U.S.</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- Final CTA -->
+      <section class="section cta">
+        <div class="container cta-box">
+          <h2 class="h2">Find what’s next</h2>
+          <p class="dim">Create your profile once and apply to startup jobs in seconds.</p>
+          <div class="row gap">
+            <a class="btn" href="/signup" rel="nofollow">Create profile</a>
+            <a class="btn ghost" href="/">Explore jobs</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container grid-4">
+        <div>
+          <div class="brand brand-invert">Wellfound</div>
+          <p class="dim">Startup jobs, insights, and tools.</p>
+        </div>
+        <div>
+          <h4 class="h4">Candidates</h4>
+          <ul class="link-list">
+            <li><a href="/">Startup Jobs</a></li>
+            <li><a href="/">Salary Data</a></li>
+            <li><a href="/">Remote</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="h4">Recruiters</h4>
+          <ul class="link-list">
+            <li><a href="/overview">Overview</a></li>
+            <li><a href="/">Pricing</a></li>
+            <li><a href="/">Autopilot</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="h4">Company</h4>
+          <ul class="link-list">
+            <li><a href="/">Terms</a></li>
+            <li><a href="/">Privacy</a></li>
+            <li><a href="/discover">Discover</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footnote">
+        <small>© Wellfound</small>
+      </div>
+    </footer>
+  </body>
+</html>

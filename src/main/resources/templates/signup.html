@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Signup Page</title>
+
+    <link rel="icon" type="image/png" href="https://pbs.twimg.com/profile_images/1592590479065075713/JKdDlBeu_400x400.jpg"/>
+    <link rel="stylesheet"
+          href="/css/stylesign.css"
+          th:href="@{/css/signup.css}" />
+</head>
+<body>
+<div class="signup-container">
+
+    <!-- Left side image panel -->
+    <div class="left-panel">
+        <!-- Image from /src/main/resources/static/assets/signup.png -->
+        <img alt="Signup Banner"
+             src="css/assets/signup.png"
+             th:src="@{css/assets/signup.png}" />
+    </div>
+
+    <!-- Right side form -->
+    <div class="right-panel">
+        <div class="form-box">
+            <h1 class="brand">wellfound<span class="dot">:</span></h1>
+            <h2>Create Account</h2>
+            <p class="subtitle">Where the best startups find their teams</p>
+
+            <!-- Google signup (adjust route to your config if needed) -->
+            <a class="google-btn" th:href="@{/oauth2/authorization/google}">
+                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google logo" />
+                Sign up with Google
+            </a>
+
+            <div class="divider"><span>or Sign up with Email</span></div>
+
+            <!-- Email signup -->
+            <form th:action="@{/register}" method="post">
+                <input type="text" name="fullName" placeholder="Full Name" required />
+                <input type="email" name="email" placeholder="Work Email" required />
+                <input type="password" name="password" placeholder="Password (min 8 characters)" required />
+                <button class="signup-btn" type="submit">Sign Up</button>
+            </form>
+
+            <p class="terms">
+                By continuing you accept our standard
+                <a th:href="@{/terms}">terms and conditions</a>
+                and our
+                <a th:href="@{/privacy}">privacy policy</a>.
+            </p>
+
+            <p class="login-text">
+                Already have an account?
+                <a th:href="@{/login}">Log in</a>
+            </p>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

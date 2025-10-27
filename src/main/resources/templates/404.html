@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Error - Something went wrong</title>
+    <link rel="icon" type="image/png" href="https://pbs.twimg.com/profile_images/1592590479065075713/JKdDlBeu_400x400.jpg"/>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 8%;
+            background-color: #f9f9f9;
+        }
+        h1 { color: #e74c3c; }
+        p { color: #555; }
+        a {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<h1 th:text="${status} + ' Error'">Error</h1>
+<p th:text="${error}">An unexpected error occurred.</p>
+<p th:text="${message}">Please try again later.</p>
+<a th:href="@{/}">Go back to Home</a>
+</body>
+</html>

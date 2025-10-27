@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You're All Set! | Wellfound Clone</title>
+    <link th:href="@{/css/company-success.css}" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://pbs.twimg.com/profile_images/1592590479065075713/JKdDlBeu_400x400.jpg"/>
+</head>
+<body>
+<div class="page-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <span class="brand-logo">W:</span>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-step completed">
+                    <span class="step-bullet filled">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                        </svg>
+                    </span>
+                <span class="step-label">Set up your account</span>
+            </div>
+            <div class="nav-step completed">
+                    <span class="step-bullet filled">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                        </svg>
+                    </span>
+                <span class="step-label">Invite your team</span>
+            </div>
+            <div class="nav-step completed">
+                    <span class="step-bullet filled">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                        </svg>
+                    </span>
+                <span class="step-label">Start recruiting</span>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-container">
+            <h1 class="page-title">You're all set!</h1>
+
+            <div class="page-description">
+                <p>Dive into our vast pool of 8M+ candidates eager for their perfect match. Whether you're seeking a seasoned professional or fresh talent, Wellfound offers two seamless paths: <strong>source talent directly</strong> or <strong>post a job for free</strong>. Your journey to discovering standout hires starts here.</p>
+            </div>
+
+            <div class="action-buttons">
+                <a href="/source" class="btn btn-find-talent">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    Find Talent
+                </a>
+                <a th:href="@{/recruit/{companyId}/jobs/new(companyId=${companyId})}" class="btn btn-post-job">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M19 7h-3V6a4 4 0 0 0-8 0v1H5a1 1 0 0 0-1 1v11a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8a1 1 0 0 0-1-1zM10 6a2 2 0 0 1 4 0v1h-4V6zm6 13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V9h2v1a1 1 0 0 0 2 0V9h4v1a1 1 0 0 0 2 0V9h2v10z"/>
+                    </svg>
+                    Post a Job
+                </a>
+            </div>
+        </div>
+
+        <!-- Help Button -->
+        <button class="help-button">Help</button>
+    </main>
+</div>
+</body>
+</html>

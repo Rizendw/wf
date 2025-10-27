@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>New Job Posting</title>
+    <link th:href="@{/css/new-job-form.css}" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://pbs.twimg.com/profile_images/1592590479065075713/JKdDlBeu_400x400.jpg"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+</head>
+<body>
+<div class="wellfound-layout">
+    <aside class="sidebar">
+        <h2 class="sidebar-title">Jobs</h2>
+        <button class="sidebar-btn">+ Post Job</button>
+        <div class="sidebar-search">
+            <input type="text" class="sidebar-search-input" placeholder="Search by job"/>
+        </div>
+        <div class="sidebar-tabs">
+            <div class="sidebar-tab active">Active (1)</div>
+            <div class="sidebar-tab">Drafts (0)</div>
+        </div>
+        <div class="sidebar-job">
+            <div class="sidebar-job-active">New Job Posting</div>
+        </div>
+        <div class="sidebar-card">
+            <div class="sidebar-card-title">Post a job for free</div>
+            <div class="sidebar-card-desc">We have a global network of over 3.5M active job seekers. Let them know you’re hiring.</div>
+            <button class="sidebar-card-btn">Post a job</button>
+            <button class="sidebar-card-btn-outlined">Connect ATS</button>
+        </div>
+    </aside>
+    <main class="main">
+        <div class="main-header">
+            <h1>New Job Posting</h1>
+        </div>
+        <form th:action="@{/recruit/{companyId}/jobs/new(companyId=${companyId})}" th:object="${createJobRequestDto}" method="post" class="job-form">
+            <section class="job-section">
+                <h2>Job Details</h2>
+                <label>Title*</label>
+                <input type="text" name="jobTitle" th:field="*{jobTitle}" placeholder="e.g. Software Engineer, Product Designer, etc." required>
+                <label>Description</label>
+                <textarea name="jobDescription" th:field="*{jobDescription}" placeholder="Describe the responsibilities."></textarea>
+                <label>Type of position*</label>
+                <select name="jobPositionType" th:field="*{jobPositionType}" required>
+                    <option value="">Select position type</option>
+                    <option value="FULL_TIME">Full-time</option>
+                    <option value="PART_TIME">Part-time</option>
+                    <option value="CONTRACT">Contract</option>
+                    <option value="INTERN">Intern</option>
+                </select>
+                <label>Primary role*</label>
+                <input type="text" name="primaryRole" th:value="*{primaryRole}" placeholder="e.g. Full StackDeveloper, Backed Developer"/>
+                <label>Skills</label>
+                <input type="text" name="skills" th:field="*{skills}" placeholder="e.g. Python, React"/>
+                <label>Work experience</label>
+                <input type="number" step="0.1" name="workExperience" th:field="*{workExperience}" placeholder="Years"/>
+            </section>
+            <section class="job-section">
+                <h2>Location</h2>
+                <label>Location*</label>
+                <input type="text" name="city" th:field="*{city}" placeholder="e.g. San Francisco" required>
+                <input type="text" name="state" th:field="*{state}" placeholder="State">
+                <input type="text" name="country" th:field="*{country}" placeholder="Country">
+            </section>
+            <section class="job-section">
+                <h2>Relocation & Visa</h2>
+                <label>
+                    <input type="checkbox" name="isRelocationAllowed" th:field="*{isRelocationAllowed}"/>
+                    Willing to accept applicants who need to relocate?
+                </label>
+                <label>
+                    <input type="checkbox" name="relocationAssistance" th:field="*{relocationAssistance}"/>
+                    Willing to offer relocation assistance?
+                </label>
+                <label>
+                    Willing to offer Visa Sponsorship?
+                    <input type="checkbox" name="offerVisaSponsorship" th:field="*{offerVisaSponsorship}"/>
+                </label>
+            </section>
+            <section class="job-section">
+                <h2>Remote Work Details</h2>
+                <label>Remote Policy*</label>
+                <select name="remotePolicy" th:field="*{remotePolicy}" required>
+                    <option value="">Select policy</option>
+                    <option value="IN_OFFICE">In office</option>
+                    <option value="ONSITE_OR_REMOTE">Onsite or remote</option>
+                    <option value="REMOTE_ONLY">Remote only</option>
+                </select>
+                <label>
+                    <input type="checkbox" name="allowAnyLocation" th:field="*{allowAnyLocation}" />
+                    Accept remote workers from anywhere in the world
+                </label>
+                <label>Preferred Location</label>
+                <input type="text" name="preferredLocation" th:field="*{preferredLocation}" placeholder="e.g. Eastern Europe, India, etc.">
+                <label>Remote Culture*</label>
+                <input type="radio" name="remoteCulture" th:field="*{remoteCulture}" value="false"/> Mostly in-person set up
+                <input type="radio" name="remoteCulture" th:field="*{remoteCulture}" value="true"/> Mostly remote or distributed
+                <label>TimeZone</label>
+                <input type="text" name="timeZone" th:field="*{timeZone}" placeholder="e.g. PST, EST, GMT"/>
+                <label>Collaboration Hours</label>
+                <input type="time" name="startCollaborationTime" th:field="*{startCollaborationTime}"/>
+                <input type="time" name="endCollaborationTime" th:field="*{endCollaborationTime}"/>
+            </section>
+            <section class="job-section">
+                <h2>Salary & Equity</h2>
+                <label>Currency</label>
+                <select name="currency" th:field="*{currency}">
+                    <option value="USD">USD</option>
+                    <option value="EUR">EURO</option>
+                    <option value="INR">INR</option>
+                </select>
+                <label>Annual Salary Range</label>
+                <input type="number" name="minSalaryRange" th:field="*{minSalaryRange}" placeholder="Min Salary"/>
+                <input type="number" name="maxSalaryRange" th:field="*{maxSalaryRange}" placeholder="Max Salary"/>
+                <label>Equity Range (%)</label>
+                <input type="number" step="0.01" name="minEquity" th:field="*{minEquity}" placeholder="Min Equity"/>
+                <input type="number" step="0.01" name="maxEquity" th:field="*{maxEquity}" placeholder="Max Equity"/>
+            </section>
+            <section class="job-section">
+                <h2>Recruiting Contact</h2>
+                <label>Primary Recruiting Contact</label>
+                <input type="text" name="primaryRecruitingContact" th:field="*{primaryRecruitingContact}"/>
+                <label>Subscribers</label>
+                <input type="text" name="subscriber" th:field="*{subscriber}" placeholder="Emails comma separated"/>
+                <label>Coworkers</label>
+                <input type="text" name="coworkers" th:field="*{coworkers}" placeholder="Comma separated names"/>
+                <label>Company Size</label>
+                <input type="text" name="companySize" th:field="*{companySize}" placeholder="e.g. 11-50"/>
+            </section>
+            <div class="job-section-actions">
+                <button class="btn btn-secondary" type="submit" name="action" value="draft">Save Draft</button>
+                <button class="btn btn-primary" type="submit" name="action" value="publish">Publish</button>
+            </div>
+        </form>
+    </main>
+</div>
+</body>
+</html>

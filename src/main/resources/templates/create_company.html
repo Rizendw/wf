@@ -1,0 +1,68 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Create company – Details</title>
+<!--    <link rel="stylesheet" th:href="@{/css/app.css}" />-->
+</head>
+<body>
+<main class="container">
+    <h1>Create your company</h1>
+    <ol class="steps"><li class="active">Details</li><li>Invite</li><li>Start</li></ol>
+
+
+    <form th:action="@{/onboarding/save}" th:object="${companyWizard}" method="post" enctype="multipart/form-data">
+        <div>
+            <label>Company Name *</label>
+            <input type="text" th:field="*{name}" required placeholder="Acme Inc" />
+            <small th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></small>
+        </div>
+
+
+        <div>
+            <label>Logo</label>
+            <input type="file" name="logo" accept="image/*" />
+            <div th:if="${companyWizard.logoPath}">
+                <img th:src="${companyWizard.logoPath}" alt="logo" style="height:48px;margin-top:6px;"/>
+            </div>
+        </div>
+
+
+        <div>
+            <label>Work Email</label>
+            <input type="email" th:field="*{workEmail}" placeholder="you@company.com" />
+        </div>
+
+
+        <div>
+            <label>Website</label>
+            <input type="url" th:field="*{website}" placeholder="https://example.com" />
+        </div>
+
+
+        <div>
+            <label>Location</label>
+            <select th:field="*{LocationId}">
+                <option th:value="${''}">Select a location</option>
+                <option th:each="loc : ${allLocations}"
+                        th:value="${loc.id}"
+                        th:text="${loc.name}"></option>
+            </select>
+        </div>
+
+
+        <div>
+            <label>Markets</label>
+            <select th:field="*{marketIds}" multiple size="6">
+                <option th:each="m : ${allMarkets}"
+                        th:value="${m.id}"
+                        th:text="${m.name}"></option>
+            </select>
+            <small>Hold Ctrl/Cmd to select multiple</small>
+        </div>
+
+
+        <button type="submit">Continue →</button>
+    </form>
+</main>
+</body>
+</html>
